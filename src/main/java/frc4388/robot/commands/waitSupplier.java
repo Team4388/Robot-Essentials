@@ -2,18 +2,18 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc4388.robot.commands.wait;
+package frc4388.robot.commands;
+
+import java.util.function.Supplier;
 
 import edu.wpi.first.wpilibj2.command.Command;
-import frc4388.robot.subsystems.elevator.Elevator;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
-public class waitEndefectorRefrence extends Command {
-  /** Creates a new waitElevatorRefrence. */
-  private Elevator elevator;
-  public waitEndefectorRefrence(Elevator elevator) {
-    this.elevator = elevator;
-    // Use addRequirements() here to declare subsystem dependencies.
+public class waitSupplier extends Command {
+  /** Creates a new waitSupplier. */
+  private final Supplier<Boolean> truth;
+  public waitSupplier(Supplier<Boolean> truth) {
+    this.truth = truth;
   }
 
   // Called when the command is initially scheduled.
@@ -31,6 +31,6 @@ public class waitEndefectorRefrence extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return elevator.endeffectorAtReference();
+    return truth.get();
   }
 }
